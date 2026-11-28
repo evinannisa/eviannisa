@@ -359,7 +359,7 @@ export default function Home() {
 
             {/* Status */}
             <div
-              className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 bg-blue-600/[8%] border border-blue-600/5 rounded text-blue-500 [.light_&]:bg-teal/3 [.light_&]:border-teal/3 [.light_&]:text-[#a07a2c]"
+              className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 bg-blue-600/[6%] border border-blue-600/5 rounded text-blue-500 [.light_&]:bg-teal/3 [.light_&]:border-teal/3 [.light_&]:text-[#a07a2c]"
               style={{
                 fontFamily: "var(--font-mono)",
                 fontSize: "0.805rem",
