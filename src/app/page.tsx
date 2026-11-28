@@ -2,13 +2,17 @@
 
 import { useTheme } from "@/components/ThemeProvider";
 import SkillConstellation from "@/components/SkillConstellation";
-import { PageDoodles, WAVE, WAVE_INK } from "@/components/PageDoodles";
-import { ArrowUpRight } from "lucide-react";
+import { PageDoodles } from "@/components/PageDoodles";
+import { Mail } from "lucide-react";
+import { BehanceIcon, GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { useEffect, useRef } from "react";
+import { EMAIL_HREF } from "@/components/FloatingContacts";
 
 // Jarak garis buku (lihat .notebook di index.css) dan jarak garis dari baseline teks.
 const LINE = 32;
-const LINE_GAP = 8;
+const LINE_GAP = 11;
+// Jarak garis buku paling atas dari bawah navbar di desktop.
+const NAV_LINE_GAP = 0;
 
 const C = {
   bg: "var(--bg-color)",
@@ -30,30 +34,102 @@ export default function Home() {
   const { theme } = useTheme();
   const sectionRef = useRef<HTMLElement>(null);
   const baseRef = useRef<HTMLSpanElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   // Konten diletakkan di tengah layar, jadi posisi paragraf ikut berubah. Garis buku
   // digeser agar selalu tepat di bawah baris teks.
+  //
+  // Di desktop navbar punya latar, sehingga garis paling atas bisa jatuh di balik navbar dan
+  // navbar tampak terlalu tinggi. Karena itu di desktop garis dikunci tepat di bawah navbar,
+  // lalu konten yang digeser sedikit (paling jauh setengah jarak garis) agar teks tetap di atas garis.
   useEffect(() => {
     const section = sectionRef.current;
     const base = baseRef.current;
-    if (!section || !base) return;
+    const content = contentRef.current;
+    if (!section || !base || !content) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    // Posisi baseline tanpa geseran yang sedang dipakai.
+    let shift = 0;
+
     const align = () => {
-      const y = base.getBoundingClientRect().top - section.getBoundingClientRect().top;
-      const off = (((y + LINE_GAP - (LINE - 1)) % LINE) + LINE) % LINE;
-      section.style.backgroundPositionY = `${off}px`;
+      const sectionTop = section.getBoundingClientRect().top;
+      const y = base.getBoundingClientRect().top - sectionTop - shift;
+      const nav = document.querySelector("nav");
+
+      if (desktop.matches && nav) {
+        const navBottom = nav.getBoundingClientRect().bottom - (sectionTop + window.scrollY);
+        const lineAt = navBottom + NAV_LINE_GAP;
+        const off = (((lineAt - (LINE - 1)) % LINE) + LINE) % LINE;
+        let next = (((lineAt - LINE_GAP - y) % LINE) + LINE) % LINE;
+        if (next > LINE / 2) next -= LINE;
+        shift = next;
+        section.style.backgroundPositionY = `${off}px`;
+      } else {
+        shift = 0;
+        const off = (((y + LINE_GAP - (LINE - 1)) % LINE) + LINE) % LINE;
+        section.style.backgroundPositionY = `${off}px`;
+      }
+      content.style.translate = shift ? `0 ${shift}px` : "";
     };
+
     align();
     const ro = new ResizeObserver(align);
     ro.observe(section);
+    desktop.addEventListener("change", align);
     document.fonts?.ready.then(align);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      desktop.removeEventListener("change", align);
+    };
   }, []);
 
+  // Satu tautan media sosial berbentuk tombol ikon kecil bergaris. Nama tautan tetap dipakai
+  // untuk aria-label dan tooltip karena tidak ada teks yang terlihat.
+  const socialLink = ({
+    label,
+    href,
+    icon,
+  }: {
+    label: string;
+    href: string;
+    icon: React.ReactNode;
+  }) => (
+    <a
+      key={label}
+      href={href}
+      aria-label={label}
+      title={label}
+      {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "6px",
+        border: `1px solid ${C.border}`,
+        borderRadius: "9999px",
+        color: C.muted,
+        textDecoration: "none",
+        transition: "all 0.15s",
+        height: "fit-content",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.color = "#3B82F6";
+        e.currentTarget.style.borderColor = "#3B82F6";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.color = C.muted;
+        e.currentTarget.style.borderColor = C.border;
+      }}
+    >
+      {icon}
+    </a>
+  );
+
   return (
-    <div className="mt-1 sm:mt-1">
+    <div className="mt-1 lg:mt-0">
       <section
         ref={sectionRef}
-        className="min-h-svh flex items-center relative overflow-hidden px-6 pt-20 pb-15 md:px-10 md:pb-20 lg:px-20 lg:pt-30 lg:pb-16 notebook"
+        className="min-h-svh flex items-center relative overflow-hidden px-6 pt-20 pb-15 md:px-10 md:pb-20 lg:px-20 lg:pt-30 lg:pb-30 notebook"
         style={{ backgroundColor: C.bg }}
       >
         {/* Doodle yang tersebar di seluruh halaman, di belakang konten */}
@@ -61,7 +137,7 @@ export default function Home() {
 
         {/* Garis margin */}
         <div
-          className="absolute top-0 bottom-0 left-4 md:left-8 lg:left-16 xl:left-18 w-[0.1px] bg-blue-600/25"
+          className="absolute top-0 bottom-0 left-4 md:left-8 lg:left-16 xl:left-18 w-px bg-blue/15"
           style={{ pointerEvents: "none" }}
         />
 
@@ -187,7 +263,12 @@ export default function Home() {
           <i></i>
         </div>
 
-        <div className="max-w-5xl mx-auto w-full grid-cols-1 grid lg:grid-cols-2 xl:grid-cols-[1fr_auto] items-center relative z-10">
+        {/* `lg:px-4` menyamakan sisi kiri dan kanan konten dengan isi navbar (tombol resume dan
+            tombol tema), yang juga memakai max-w-5xl dengan padding 16px. */}
+        <div
+          ref={contentRef}
+          className="max-w-5xl mx-auto w-full lg:px-4 grid-cols-1 grid lg:grid-cols-2 xl:grid-cols-[1fr_auto] items-center relative z-10"
+        >
           {/* ── kiri ── */}
           <div className="mb-14 lg:mb-0">
             <div className="flex items-center gap-4 mb-6">
@@ -236,22 +317,22 @@ export default function Home() {
                     color: C.muted,
                   }}
                 >
-                  Software Engineer
+                  {/* Coretan stabilo, pink di HP dan ungu di tablet serta desktop. Di mode terang
+                      warnanya sama dengan tombol game (--teal-color). Posisinya
+                      di bekas garis gelombang (mulai 48px dari kiri, lebar 40px) dan menutupi
+                      separuh bawah teks. */}
+                  <span className="relative inline-block isolate">
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-12 w-10 bottom-0 h-[55%] -z-10 -rotate-2 bg-[#f778ba] sm:bg-purple sm:[.light_&]:bg-teal"
+                      style={{
+                        opacity: 0.3,
+                        borderRadius: "2px 4px 3px 5px",
+                      }}
+                    />
+                    Software Engineer
+                  </span>
                 </div>
-                {/* Dibuat absolute agar nama tidak bergeser. */}
-                <svg
-                  className="absolute left-12 top-full -mt-0.5"
-                  width={40}
-                  viewBox="0 0 48 28"
-                  fill="none"
-                  stroke={WAVE_INK}
-                  strokeWidth={1.7}
-                  strokeLinecap="round"
-                  opacity="0.5"
-                  aria-hidden="true"
-                >
-                  <path d={WAVE} />
-                </svg>
               </div>
             </div>
 
@@ -269,29 +350,29 @@ export default function Home() {
             >
               {/* Penanda baseline baris pertama untuk menyelaraskan garis buku. */}
               <span ref={baseRef} aria-hidden="true" className="inline-block h-0 w-0" />
-              I build things, learn new stuff, and turn little ideas into something real.
-              <br />
-              I’m always curious and always trying something new.
-              <br />
+              I build things, learn new stuff, and turn little ideas into something real.{" "}
+              <br className="hidden lg:block" />
+              I’m always curious and always trying something new.{" "}
+              <br className="hidden lg:block" />
               This is my own space for the things I’ve been working on.
             </p>
 
             {/* Status */}
             <div
-              className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 bg-blue-600/10 border border-blue-600/5 rounded text-blue-500"
+              className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 bg-blue-900/20 border border-blue-600/5 rounded text-blue-500 [.light_&]:bg-teal/3 [.light_&]:border-teal/3 [.light_&]:text-[#a07a2c]"
               style={{
                 fontFamily: "var(--font-mono)",
                 fontSize: "0.805rem",
               }}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse inline-block" />
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400 [.light_&]:bg-purple animate-pulse inline-block" />
               Available for New Opportunities
             </div>
 
-            {/* Media sosial */}
-            <div className="flex gap-2 flex-wrap items-center">
+            {/* Media sosial, semua ikon sejajar dalam satu baris. */}
+            <div className="flex gap-1.5 flex-wrap items-center">
               <svg
-                className="hidden sm:block"
+                className="block shrink-0 -my-2"
                 style={{ opacity: 0.4 }}
                 width="48"
                 height="38"
@@ -316,41 +397,23 @@ export default function Home() {
                 />
               </svg>
               {[
-                { label: "Behance", href: "https://www.behance.net/evinurannisa" },
-                { label: "GitHub", href: "https://github.com/eviannisaa" },
-                { label: "LinkedIn", href: "https://www.linkedin.com/in/evinannisa" },
-              ].map(({ label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 3,
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.785rem",
-                    padding: "3px 9px",
-                    border: `1px solid ${C.border}`,
-                    borderRadius: "3px",
-                    color: C.muted,
-                    textDecoration: "none",
-                    transition: "all 0.15s",
-                    height: "fit-content",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = "#3B82F6";
-                    e.currentTarget.style.borderColor = "#3B82F6";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = C.muted;
-                    e.currentTarget.style.borderColor = C.border;
-                  }}
-                >
-                  <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
-                  {label}
-                </a>
-              ))}
+                {
+                  label: "Behance",
+                  href: "https://www.behance.net/evinurannisa",
+                  icon: <BehanceIcon />,
+                },
+                { label: "GitHub", href: "https://github.com/eviannisaa", icon: <GitHubIcon /> },
+                {
+                  label: "LinkedIn",
+                  href: "https://www.linkedin.com/in/evinannisa",
+                  icon: <LinkedInIcon />,
+                },
+                {
+                  label: "Email",
+                  href: EMAIL_HREF,
+                  icon: <Mail size={16} strokeWidth={2} aria-hidden="true" />,
+                },
+              ].map(socialLink)}
             </div>
           </div>
 
@@ -358,7 +421,7 @@ export default function Home() {
           {/* Rasi bintang Orion berisi skill, menggantikan sketsa CodingArt. Di desktop rasi
               dibuat absolute agar tidak ikut menentukan tinggi baris, jadi posisi kolom kiri
               tidak berubah. Titik tengahnya disejajarkan dengan titik tengah kolom kiri. */}
-          <div className="flex justify-center lg:justify-end lg:relative lg:self-stretch">
+          <div className="hidden sm:flex justify-center lg:justify-end lg:relative lg:self-stretch">
             <div className="lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2">
               <SkillConstellation />
             </div>

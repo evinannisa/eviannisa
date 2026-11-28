@@ -16,25 +16,23 @@ type Mark = {
   className?: string;
 };
 
-// Garis gelombang biru, dipakai di bawah "Software Engineer" di semua ukuran layar (page.tsx).
-export const WAVE = "M4,16 C12,6 20,24 28,14 C34,8 40,20 45,14";
-export const WAVE_INK = "#79c0ff";
 // Bintang ungu.
 const STAR = "M20.0,6.0 L23.5,15.3 L33.3,15.8 L25.6,22.0 L28.2,31.3 L20.0,25.9 L11.8,31.3 L14.4,22.0 L6.7,15.8 L16.5,15.3 Z";
-const STAR_INK = "var(--purple-color)";
+// Ungu di mode gelap. Di mode terang memakai --star-bottom-ink (lihat index.css).
+const STAR_INK = "var(--star-bottom-ink, var(--purple-color))";
 
 const MARKS: Mark[] = [
-  // Pita atas
+  // Pita atas. Bintang abu-abu di kanan atas.
   {
-    top: "86%",
-    left: "10%",
-    w: 30,
+    top: "26%",
+    right: "10%",
+    w: 22,
     box: "0 0 40 40",
     paths: [
       "M20.0,5.0 L23.7,14.9 L34.3,15.4 L26.0,21.9 L28.8,32.1 L20.0,26.3 L11.2,32.1 L14.0,21.9 L5.7,15.4 L16.3,14.9 Z",
     ],
-    // Disembunyikan di tablet.
-    hide: "md:max-lg:hidden",
+    // Abu-abu di mode gelap. Di mode terang memakai --star-top-ink (lihat index.css).
+    ink: "var(--star-top-ink, var(--muted-color))",
   },
   // Sisi kiri
   // Sisi kanan
@@ -45,14 +43,13 @@ const MARKS: Mark[] = [
     box: "0 0 40 40",
     paths: [STAR],
     ink: STAR_INK,
-    hide: "hidden md:block",
-    // Di tablet dipindah ke atas teks.
-    className: "md:max-lg:!top-[10%] md:max-lg:!right-auto md:max-lg:!left-[10%]",
+    // Disembunyikan di HP.
+    hide: "hidden sm:block",
   },
-  // Pita bawah
+  // Pita bawah. Titik tengahnya di tengah halaman (lebar 30px, jadi digeser 15px).
   {
     top: "90%",
-    left: "40%",
+    left: "calc(50% - 15px)",
     w: 30,
     box: "0 0 40 20",
     paths: ["M6,10 L8,10", "M18,14 L20,14", "M30,10 L32,10"],

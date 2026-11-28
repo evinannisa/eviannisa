@@ -5,12 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   Briefcase,
-  FolderGit2,
+  Gamepad2,
   Handshake,
   Moon,
   PenLine,
   RotateCcw,
-  Sparkles,
   Sun,
   User,
 } from "lucide-react";
@@ -33,13 +32,13 @@ export const navItems: NavItem[] = [
     href: "/",
     label: "connect with me",
     exact: true,
-    ink: "var(--green-color)",
+    ink: "var(--purple-color)",
     icon: <Handshake size={15} strokeWidth={2.2} />,
   },
   {
     href: "/about",
     label: "about",
-    ink: "var(--purple-color)",
+    ink: "var(--green-color)",
     icon: <User size={15} strokeWidth={2.2} />,
   },
   {
@@ -49,10 +48,13 @@ export const navItems: NavItem[] = [
     icon: <Briefcase size={15} strokeWidth={2.2} />,
   },
   {
-    href: "/projects",
-    label: "projects",
-    ink: "var(--blue-color)",
-    icon: <FolderGit2 size={15} strokeWidth={2.2} />,
+    href: "/fun",
+    label: "fun",
+    ink: "var(--teal-color)",
+    icon: <Gamepad2 size={15} strokeWidth={2.2} />,
+    // Disembunyikan karena halaman fun dibuka lewat tombol game di pojok kanan bawah.
+    // Hapus baris ini untuk menampilkannya lagi di menu.
+    hidden: true,
   },
   {
     href: "/writing",
@@ -61,12 +63,6 @@ export const navItems: NavItem[] = [
     icon: <PenLine size={15} strokeWidth={2.2} />,
     // Disembunyikan sementara sampai isinya siap. Hapus baris ini untuk menampilkannya lagi.
     hidden: true,
-  },
-  {
-    href: "/fun",
-    label: "fun",
-    ink: "var(--teal-color)",
-    icon: <Sparkles size={15} strokeWidth={2.2} />,
   },
 ];
 
@@ -400,7 +396,7 @@ export function SideMenu() {
         aria-hidden="true"
       >
         <span className={`text-lg font-semibold font-caveat -rotate-6 text-blue`}>
-          {open ? "close menu" : "click menu"}
+          {open ? "close menu" : "click more"}
         </span>
 
         <span ref={arrowRef} className="flex">

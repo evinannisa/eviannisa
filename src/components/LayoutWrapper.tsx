@@ -4,7 +4,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
-import { FloatingContacts, whatsappHref } from "@/components/FloatingContacts";
+import { EMAIL_HREF, FloatingContacts } from "@/components/FloatingContacts";
 import { SideMenu } from "@/components/SideMenu";
 import { NavLinks } from "@/components/NavLinks";
 
@@ -23,11 +23,6 @@ const C = {
   teal: "var(--teal-color)",
   orange: "var(--orange-color)",
 };
-
-// Pesan dua bahasa agar pengunjung bisa memakai bahasa yang paling nyaman.
-const RESUME_MESSAGE =
-  "🇬🇧 Hi! I saw your portfolio and would like to request your resume, may I?\n\n" +
-  "🇮🇩 Halo! Saya lihat portfolio kamu dan ingin minta resume kamu, boleh?";
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
@@ -74,13 +69,11 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
            properti layout, sehingga navbar terasa tertinggal dari halaman. */
         className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color] duration-300 border-b ${navClass}`}
       >
-        <div className="max-w-5xl mx-auto px-4 pt-3 pb-3 flex items-center justify-between gap-2">
-          {/* Resume tidak dibagikan langsung, pengunjung diarahkan ke WhatsApp untuk memintanya */}
+        <div className="max-w-5xl mx-auto px-6 md:px-10 lg:px-4 pt-3 pb-3 flex items-center justify-between gap-2">
+          {/* Resume tidak dibagikan langsung, pengunjung diarahkan ke email berisi templat permintaan resume */}
           <a
-            href={whatsappHref(RESUME_MESSAGE)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="sketch relative shrink-0 py-1.5 px-2 sm:py-2 sm:px-2.75 no-underline"
+            href={EMAIL_HREF}
+            className="sketch relative shrink-0 py-1 px-2 sm:py-1.5 sm:px-2.75 no-underline"
             style={{
               // @ts-expect-error -- custom property dipakai oleh .sketch
               "--frame": hoverResume ? C.orange : C.border,
@@ -127,8 +120,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
               }}
             >
               <svg
-                width="11"
-                height="12"
+                className="w-2.25 h-2.5 sm:w-2.75 sm:h-3"
                 viewBox="0 0 11 12"
                 fill="none"
                 stroke="currentColor"

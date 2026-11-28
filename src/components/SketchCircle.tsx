@@ -29,7 +29,8 @@ export function SketchCircle({ ink, dim = false }: { ink: string; dim?: boolean 
         cx="26"
         cy="26"
         r="22"
-        fill="var(--bg-color)"
+        // Isi lingkaran bisa diganti lewat --sketch-fill, misalnya transparan agar garis buku tetap terlihat.
+        style={{ fill: "var(--sketch-fill, var(--bg-color))" }}
         stroke={ink}
         strokeWidth="2.1"
         strokeLinecap="round"
