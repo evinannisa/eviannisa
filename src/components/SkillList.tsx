@@ -38,18 +38,23 @@ export function SkillList({
 }: {
   groups: Group[];
   chapter?: string;
-  title?: string;
+  // Isi `null` untuk menyembunyikan judul, misalnya saat judul sudah tampil sebagai label tab.
+  title?: string | null;
 }) {
   return (
     <div>
-      <div className="flex gap-2.5 items-center mb-2">
-        {chapter && (
-          <div className="font-mono text-[0.845rem] text-muted opacity-[0.65]">{chapter}</div>
-        )}
-        <div className="font-caveat text-xl sm:text-2xl font-bold text-foreground tracking-[0.080em]">
-          {title}
+      {(chapter || title) && (
+        <div className="flex gap-2.5 items-center mb-2">
+          {chapter && (
+            <div className="font-mono text-[0.845rem] text-muted opacity-[0.65]">{chapter}</div>
+          )}
+          {title && (
+            <div className="font-caveat text-xl sm:text-2xl font-bold text-foreground tracking-[0.080em]">
+              {title}
+            </div>
+          )}
         </div>
-      </div>
+      )}
       <p className="mb-4 sm:mb-6 lg:max-w-160 text-sm sm:text-base text-muted leading-[1.8] font-poppins-sans tracking-[0.012em]">
         The tools and technologies I’ve used at work, in side projects, and everywhere in between.
       </p>

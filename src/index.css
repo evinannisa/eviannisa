@@ -1667,3 +1667,25 @@ html.theme-swapping .sc-label {
   border-radius: 9999px;
   background-color: var(--ink);
 }
+
+/* Coretan di bawah tab aktif halaman experiences, digambar ulang setiap ganti tab. */
+.tab-ink {
+  background-color: var(--amber-color);
+  opacity: 0.3;
+  transform-origin: left center;
+  animation: tab-ink-draw 0.45s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+@keyframes tab-ink-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-ink {
+    animation: none;
+  }
+}
+

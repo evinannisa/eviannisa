@@ -10,7 +10,7 @@ import { stackIcon } from "@/lib/stackIcon";
 
 const TOP_PROJECTS = projects.slice(0, 1);
 
-// Stack diambil dari proyek terbaru agar selalu sama dengan halaman /projects.
+// Stack diambil dari proyek terbaru agar selalu sama dengan tab projects di halaman /experiences.
 const STACK_SHOWN = 5;
 
 // Doodle lampu dipakai di dua ukuran: besar di layar lebar, kecil di samping judul.
@@ -360,7 +360,7 @@ export function ProjectsHighlight() {
                   )}
                 </div>
 
-                <Link href="/projects" className="mt-2 sm:mt-4 self-start">
+                <Link href="/experiences?tab=projects" className="mt-2 sm:mt-4 self-start">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="text-sm sm:text-base text-muted font-poppins-sans hover:text-foreground">
                       See more projects

@@ -87,7 +87,7 @@ const kb: { patterns: RegExp[]; answer: string }[] = [
   {
     patterns: [/proyek|project|portofolio|portfolio|what have you built/i],
     answer:
-      "Selected projects:\n1. 🗺️ GeoTrack — Fleet mapping (Vue.js + MapLibre + GeoJSON)\n2. 🏙️ CityNav — Geo explorer (Next.js + MapLibre + TanStack Query)\n3. ⚡ Nexus — Multi-tenant SaaS (Next.js + Go + PostgreSQL + Docker)\n4. 🗄️ StoreVault — Media service (Go + MinIO + MongoDB)\n\nCheck the Projects page for details!",
+      "Selected projects:\n1. 🗺️ GeoTrack — Fleet mapping (Vue.js + MapLibre + GeoJSON)\n2. 🏙️ CityNav — Geo explorer (Next.js + MapLibre + TanStack Query)\n3. ⚡ Nexus — Multi-tenant SaaS (Next.js + Go + PostgreSQL + Docker)\n4. 🗄️ StoreVault — Media service (Go + MinIO + MongoDB)\n\nCheck the projects tab on the Experiences page for details!",
   },
   {
     patterns: [/hire|freelance|kontrak|kerja sama|available|open to work/i],
