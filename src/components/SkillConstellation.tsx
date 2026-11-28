@@ -409,7 +409,8 @@ export default function SkillConstellation() {
               cx={f.x.toFixed(1)}
               cy={f.y.toFixed(1)}
               r={f.r.toFixed(2)}
-              style={{ opacity: f.o, animationDelay: `${-f.d}s` }}
+              // Opacity lewat --o agar bisa dikalikan per tema di index.css.
+              style={{ "--o": f.o, animationDelay: `${-f.d}s` } as React.CSSProperties}
             />
           ))}
         </g>

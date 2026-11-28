@@ -43,17 +43,22 @@
 
 :root.light {
   /* --bg-color: #f5ece1; */
-  --bg-color: #fdf8f0;
-  --surface-color: #fffdf7;
-  --surface2-color: #f5ede0;
+  /* --bg-color: #fdf8f0; */
+  --bg-color: #fcfbf7;
+  --surface-color: #ffffff;
+  --surface2-color: #f3f1ec;
   --fg-color: #2a2118;
   --muted-color: #7a6a55;
   --green-color: #3fb950;
-  /* Palet grafik kontribusi tema terang GitHub. */
-  --gh-1: #9be9a8;
-  --gh-2: #40c463;
-  --gh-3: #30a14e;
-  --gh-4: #216e39;
+  /* Palet grafik kontribusi di mode terang dibuat dari --green-color (sama dengan
+     bulatan hijau di menu), dari yang paling samar sampai warna penuhnya.
+     Palet asli GitHub: #9be9a8, #40c463, #30a14e, #216e39. */
+  /* Kotak kosong dibuat lebih samar agar hijau level 1 dan 2 tetap terlihat. */
+  --gh-0: color-mix(in srgb, var(--fg-color) 7%, transparent);
+  --gh-1: color-mix(in srgb, var(--green-color) 30%, var(--bg-color));
+  --gh-2: color-mix(in srgb, var(--green-color) 55%, var(--bg-color));
+  --gh-3: color-mix(in srgb, var(--green-color) 80%, var(--bg-color));
+  --gh-4: var(--green-color);
   --amber-color: #d29922;
   --blue-color: #4a8fa8;
   /* Warna tombol WhatsApp dan email melayang di mode terang. Diambil dari palet
@@ -65,12 +70,16 @@
   --teal-color: #c4a35a;
   --orange-color: #e8a838;
   --border-color: #c4b49a;
-  --nav-bg: rgba(253, 248, 240, 0.7);
+  --nav-bg: rgba(252, 251, 247, 0.7);
   /* --nav-bg: rgba(245, 236, 225, 0.7); */
-  --nav-bg-scrolled: rgba(253, 248, 240, 0.96);
+  --nav-bg-scrolled: rgba(252, 251, 247, 0.96);
   /* --nav-bg-scrolled: rgba(245, 236, 225, 0.96); */
   --sub: #7a6a55;
   --quote-color: #e8a838;
+  /* Bintang doodle beranda. Bintang atas memakai emas hangat, sama dengan tombol game,
+     dan bintang bawah memakai abu-abu. */
+  --star-top-ink: #c4a35a;
+  --star-bottom-ink: var(--muted-color);
 }
 
 /* Palet aksen halaman About di mode terang. Aksen bawaan tema terang (merah,
@@ -376,11 +385,11 @@ html.theme-swapping *::after {
   max-width: 100%;
   margin: 0.5rem 0;
 }
-/* Mode terang: semua bintang berwarna kuning keemasan. Warnanya lebih tua dari
-   versi mode gelap agar tetap terlihat di latar krem. Garis tetap biru batu. */
+/* Mode terang: semua bintang berwarna kuning keemasan. Warnanya lebih tua dan lebih
+   pekat dari versi mode gelap agar tetap terlihat di latar krem. Garis tetap biru batu. */
 :root.light .skill-constellation {
-  --sc-star: #c9971c;
-  --sc-warm: #c9971c;
+  --sc-star: #d29a0c;
+  --sc-warm: #d29a0c;
   --sc-line: #4f6f7d;
 }
 @media (min-width: 1024px) {
@@ -405,7 +414,13 @@ html.theme-swapping *::after {
 
 .sc-field {
   fill: var(--sc-star);
+  opacity: var(--o, 0.3);
   animation: sc-twinkle-soft 6s ease-in-out infinite alternate;
+}
+/* Di latar terang titik emas yang tipis terlihat pucat, jadi dibuat lebih pekat
+   agar warnanya sama dengan bintang rasi. */
+:root.light .sc-field {
+  opacity: min(1, calc(var(--o, 0.3) * 2.2));
 }
 
 /* Garis rasi digambar satu per satu saat halaman dimuat. */
@@ -480,13 +495,13 @@ html.theme-swapping *::after {
   opacity: 0;
 }
 :root.light .sc-warm .sc-glow {
-  opacity: 0.15;
+  opacity: 0.3;
 }
 :root.light .sc-core {
-  opacity: 0.55;
+  opacity: 0.95;
 }
 :root.light .sc-spike {
-  opacity: 0.4;
+  opacity: 0.8;
 }
 /* Mode gelap: bidang acuan 3D dan garis jatuh dibuat lebih terlihat, sedangkan
    garis penghubung antarbintang dibuat lebih samar. */
@@ -501,6 +516,16 @@ html.theme-swapping *::after {
 }
 :root:not(.light) .sc-lines line {
   stroke-opacity: calc(var(--sc-depth, 0.2) * 0.6);
+}
+/* Mode terang: bidang acuan 3D dan garis jatuh (bayangan rasi) dibuat lebih terlihat. */
+:root.light .sc-plane {
+  stroke-opacity: 0.15;
+}
+:root.light .sc-drop line {
+  stroke-opacity: 0.42;
+}
+:root.light .sc-drop ellipse {
+  stroke-opacity: 0.6;
 }
 /* Garis penghubung antarbintang dibuat jauh lebih samar di latar krem. */
 :root.light .sc-lines line {
@@ -654,12 +679,10 @@ html.theme-swapping .sc-label {
   transform: rotate(2deg);
 }
 :root.light .polaroid {
-  /* Mat tema light: cokelat tua (espresso) yang hangat, selaras dengan
-     --fg-color tema light (#2a2118) tetapi sedikit lebih terang. */
-  --mat: #3b2d22;
-  box-shadow:
-    0 2px 4px rgba(42, 33, 24, 0.18),
-    0 14px 26px -14px rgba(42, 33, 24, 0.45);
+  /* Mat tema light: sama dengan warna latar halaman, tanpa bayangan. Garis tepi tipis
+     di bawah memisahkannya dari latar yang juga terang. */
+  --mat: var(--bg-color);
+  box-shadow: none;
 }
 /* Garis tepi 1px dengan teknik mask-composite: gradasi mengisi area padding,
    lalu bagian dalamnya dilubangi sehingga hanya garis tepi yang tersisa. */
@@ -685,13 +708,13 @@ html.theme-swapping .sc-label {
   mask-composite: exclude;
   pointer-events: none;
 }
-/* Sorotan tepi krem tipis di atas mat cokelat. */
+/* Garis tepi gelap yang sangat tipis di atas mat terang. */
 :root.light .polaroid::after {
   background: linear-gradient(
     to bottom right,
-    rgba(245, 237, 224, 0.1) 0%,
-    rgba(245, 237, 224, 0.28) 62%,
-    rgba(245, 237, 224, 0.1) 100%
+    rgba(42, 33, 24, 0.06) 0%,
+    rgba(42, 33, 24, 0.14) 62%,
+    rgba(42, 33, 24, 0.06) 100%
   );
 }
 .polaroid-photo {
@@ -700,6 +723,11 @@ html.theme-swapping .sc-label {
   overflow: hidden;
   /* Hanya terlihat selama gambar belum termuat */
   background: #050709;
+}
+:root.light .polaroid-photo {
+  /* Latar gelap terlihat sebagai garis tipis di tepi foto yang miring, jadi di tema light
+     disamakan dengan warna mat. */
+  background: var(--bg-color);
 }
 .polaroid-photo img {
   display: block;
@@ -714,12 +742,12 @@ html.theme-swapping .sc-label {
   align-items: center;
   justify-content: flex-end;
   padding: 0 12px 2px 6px;
-  /* Mat selalu gelap di semua tema, jadi coretan tetap terang. */
+  /* Mat gelap di tema dark, jadi coretan terang. Di tema light mat terang (lihat di bawah). */
   color: #e6edf3;
   transform: rotate(-1deg);
 }
 :root.light .polaroid-caption {
-  color: var(--surface2-color);
+  color: var(--muted-color);
 }
 .polaroid-scribble {
   width: 74px;
@@ -1039,8 +1067,8 @@ html.theme-swapping .sc-label {
   pointer-events: none;
 }
 :root.light .polaroid-stack::after {
-  background: #3b2d22;
-  border-color: rgba(42, 33, 24, 0.35);
+  background: var(--bg-color);
+  border-color: rgba(42, 33, 24, 0.15);
 }
 .polaroid-stack-wrap {
   position: relative;
