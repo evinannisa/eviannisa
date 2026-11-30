@@ -272,7 +272,18 @@ function Cable({
   );
 }
 
-export function PcDesk({ caseArt, screen, booting }: { caseArt: ReactNode; screen: ReactNode; booting: boolean }) {
+// action: tombol tambahan (misalnya "build another") di ujung kanan baris pilihan kamera.
+export function PcDesk({
+  caseArt,
+  screen,
+  booting,
+  action,
+}: {
+  caseArt: ReactNode;
+  screen: ReactNode;
+  booting: boolean;
+  action?: ReactNode;
+}) {
   const stageRef = useRef<HTMLDivElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -719,9 +730,8 @@ export function PcDesk({ caseArt, screen, booting }: { caseArt: ReactNode; scree
             {c.label}
           </button>
         ))}
-        <span className="ml-auto font-poppins-sans text-[0.65rem] text-muted">
-          {touring ? "touring · " : ""}drag to look around
-        </span>
+        {/* Petunjuk drag ada di kalimat pembuka halaman. */}
+        {action && <span className="ml-auto">{action}</span>}
       </div>
     </div>
   );

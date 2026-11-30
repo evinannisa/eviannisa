@@ -33,6 +33,8 @@ const MARKS: Mark[] = [
     ],
     // Abu-abu di mode gelap. Di mode terang memakai --star-top-ink (lihat index.css).
     ink: "var(--star-top-ink, var(--muted-color))",
+    // Di tablet sedikit lebih tinggi.
+    className: "sm:max-lg:!top-[18%]",
   },
   // Sisi kiri
   // Sisi kanan
@@ -45,6 +47,8 @@ const MARKS: Mark[] = [
     ink: STAR_INK,
     // Disembunyikan di HP.
     hide: "hidden sm:block",
+    // Di tablet digeser lebih ke kiri.
+    className: "sm:max-lg:!right-[22%]",
   },
   // Pita bawah. Titik tengahnya di tengah halaman (lebar 30px, jadi digeser 15px).
   {

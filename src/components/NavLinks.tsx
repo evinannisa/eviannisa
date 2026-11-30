@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { navItems } from "@/components/SideMenu";
 
 /**
- * Navigasi navbar untuk layar desktop. Isinya sama dengan SideMenu agar daftar
+ * Navigasi navbar untuk layar tablet dan desktop. Isinya sama dengan SideMenu agar daftar
  * halaman cukup diatur di satu tempat. Halaman aktif ditandai teks tebal dan
  * titik bulat berwarna ink miliknya.
  */
@@ -14,7 +14,7 @@ export function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <ul className="hidden lg:flex items-center gap-1 list-none m-0 p-0">
+    <ul className="hidden sm:flex items-center gap-1 list-none m-0 p-0">
       {navItems
         .filter((item) => !item.hidden)
         .map((item) => {

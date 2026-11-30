@@ -135,7 +135,8 @@ export default function About() {
     <div className="about-page relative mt-8" style={{ backgroundColor: C.bg, minHeight: "100vh" }}>
       <AboutPageDoodles />
       <div className="px-6 pt-12 pb-12 max-w-5xl mx-auto">
-        <div className="flex items-center gap-3 mb-2">
+        {/* Di HP dan tablet judul rata tengah. */}
+        <div className="flex items-center gap-3 mb-2 max-lg:justify-center">
           {/* <span className="font-mono text-[0.845rem] text-muted">// 01</span> */}
           <h1 className="font-caveat text-[clamp(2rem,4vw,2.8rem)] font-bold text-foreground m-0">
             About Me

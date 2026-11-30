@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, PlugZap, RotateCcw } from "lucide-react";
 import { PcDesk } from "./PcDesk";
 
 // Kotak dengan garis sedikit goyang seperti sketsa. Offset-nya tetap (bukan acak)
@@ -1035,8 +1035,7 @@ const fmt = (ms: number) => {
 
 type Msg = { text: string; tone: "ok" | "warn" };
 
-// onLitChange memberi tahu halaman saat PC menyala, karena setelah itu judul halaman
-// mengikuti tampilan desktop di semua ukuran layar.
+// onLitChange memberi tahu halaman setelah proses BIOS selesai agar kalimat pembuka diganti.
 export function PcBuilder({ onLitChange }: { onLitChange?: (lit: boolean) => void }) {
   // Komponen yang sudah terpasang; urutannya bebas selama prasyaratnya terpenuhi.
   const [done, setDone] = useState<string[]>([]);
@@ -1612,6 +1611,19 @@ export function PcBuilder({ onLitChange }: { onLitChange?: (lit: boolean) => voi
     setPostShown(0);
   };
 
+  // Tombol merakit ulang. size berisi padding dan ukuran teks.
+  const buildAnother = (size: string) => (
+    <button
+      type="button"
+      onClick={reset}
+      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-transparent font-poppins-sans text-foreground transition-[border-color] duration-700 ease-[cubic-bezier(0.22,0.8,0.24,1)] hover:border-muted ${size}`}
+    >
+      {/* Ikon putar balik untuk merakit ulang. */}
+      <RotateCcw aria-hidden className="size-[1em] shrink-0 text-red" />
+      build another
+    </button>
+  );
+
   const powerOn = () => {
     setEndedAt(Date.now());
     setPostShown(0);
@@ -1733,7 +1745,7 @@ export function PcBuilder({ onLitChange }: { onLitChange?: (lit: boolean) => voi
     ? new Date(clockAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
     : "";
   const lit = phase !== "build";
-  useEffect(() => onLitChange?.(lit), [lit, onLitChange]);
+  useEffect(() => onLitChange?.(phase === "done"), [phase, onLitChange]);
   // Komponen yang sudah terpasang dipindah ke bawah agar komponen berikutnya selalu di atas.
   const queue = [...STEPS.filter((s) => !has(s.id)), ...STEPS.filter((s) => has(s.id))];
   // Begitu juga kabel yang sudah tercolok.
@@ -2023,6 +2035,11 @@ export function PcBuilder({ onLitChange }: { onLitChange?: (lit: boolean) => voi
               caseArt={caseArt}
               screen={phase === "post" ? postScreen : desktop}
               booting={phase === "post"}
+              action={
+                phase === "done" && (
+                  <span className="pc-boot hidden md:inline-flex">{buildAnother("px-2.5 py-1 text-xs")}</span>
+                )
+              }
             />
           ) : (
             <div className="relative">
@@ -2202,30 +2219,18 @@ export function PcBuilder({ onLitChange }: { onLitChange?: (lit: boolean) => voi
             </div>
           )}
 
+          {/* Di HP tombol ada di bawah adegan. Di tablet dan desktop ada di baris pilihan
+              kamera (prop action pada PcDesk). */}
           {phase === "done" && (
-            <div className="pc-boot mt-4 flex justify-end">
-              <button
-                type="button"
-                onClick={reset}
-                className="cursor-pointer rounded-md border border-border bg-transparent px-4 py-2 font-poppins-sans text-base text-foreground transition-[border-color] duration-700 ease-[cubic-bezier(0.22,0.8,0.24,1)] hover:border-muted"
-              >
-                <span className="text-red">▶ </span>build another
-              </button>
-            </div>
+            <div className="pc-boot mt-4 flex justify-end md:hidden">{buildAnother("px-4 py-2 text-base")}</div>
           )}
         </div>
 
         {/* ── kartu: lembar rakitan ─────────────────────────────────────── */}
         {!lit && (
           <aside className="flex flex-col md:border-l md:border-border md:pl-5">
-            {/* Mulai tablet. Di mobile, judul halaman sudah menjadi "Build a PC" */}
-            <div className="hidden md:block">
-              <h2 className="m-0 font-caveat text-3xl font-bold leading-none text-foreground">
-                Build a PC
-              </h2>
-            </div>
-
-            <div className="flex items-baseline justify-between md:mt-4">
+            {/* Judul "Build a PC" tidak ditulis di sini karena sudah menjadi judul halaman. */}
+            <div className="flex items-baseline justify-between">
               <span className="font-poppins-sans text-sm text-muted">progress</span>
               <span className="font-caveat text-2xl font-bold text-foreground">{pct}%</span>
             </div>
@@ -2236,9 +2241,11 @@ export function PcBuilder({ onLitChange }: { onLitChange?: (lit: boolean) => voi
               />
             </div>
 
-            {/* Di layar sentuh, item harus diketuk dulu sebelum bisa di-drag (lihat startPress). */}
-            <p className="mt-4 mb-0 font-poppins-sans text-xs leading-[1.6] text-muted lg:hidden">
-              Tap a part first, then drag it into the case.
+            {/* Di layar sentuh, item harus diketuk dulu sebelum bisa di-drag (lihat startPress).
+                Di desktop dengan mouse, item bisa langsung di-drag. */}
+            <p className="mt-4 mb-0 font-poppins-sans text-xs leading-[1.6] text-muted">
+              <span className="lg:hidden">Tap a part first, then drag it into the case.</span>
+              <span className="hidden lg:inline">Drag a part into the case.</span>
             </p>
 
             <>
@@ -2345,8 +2352,10 @@ export function PcBuilder({ onLitChange }: { onLitChange?: (lit: boolean) => voi
                   onClick={powerOn}
                   className="flex-1 cursor-pointer rounded-md border border-border bg-transparent px-3 py-2 font-poppins-sans text-sm sm:text-base text-foreground transition-[border-color,opacity] duration-700 ease-[cubic-bezier(0.22,0.8,0.24,1)] hover:border-muted disabled:cursor-default disabled:opacity-40"
                 >
-                  <span className="text-red">▶ </span>
-                  power on
+                  <span className="inline-flex items-center justify-center gap-1.5">
+                    <PlugZap size={16} strokeWidth={2} className="text-green" aria-hidden="true" />
+                    power on
+                  </span>
                 </button>
                 <button
                   type="button"

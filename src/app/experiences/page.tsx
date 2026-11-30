@@ -167,7 +167,8 @@ export default function Experience() {
   return (
     <div className="relative mt-8" style={{ backgroundColor: C.bg, minHeight: "100vh" }}>
       <div className="px-6 pt-12 pb-8 max-w-5xl mx-auto">
-        <div>
+        {/* Di HP dan tablet judul dan tab rata tengah. */}
+        <div className="max-lg:text-center">
           <h1 className="font-caveat text-[clamp(2rem,4vw,2.8rem)] font-bold text-foreground m-0">
             Experiences
           </h1>
@@ -178,7 +179,7 @@ export default function Experience() {
         <div
           role="tablist"
           aria-label="Experience sections"
-          className="flex items-end gap-6 sm:gap-8 mt-8 mb-8"
+          className="flex items-end gap-6 sm:gap-8 mt-8 mb-8 max-lg:justify-center"
           onKeyDown={(e) => {
             if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
             const i = TABS.findIndex((t) => t.key === tab);
@@ -308,14 +309,19 @@ export default function Experience() {
                           fill="none"
                           aria-hidden="true"
                         >
-                          <path
-                            d={RING}
-                            stroke={top ? C.green : C.muted}
-                            strokeWidth="1.3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            fill={top ? C.green : C.muted}
-                          />
+                          {/* Jabatan terbaru memakai lingkaran bulat, lainnya lingkaran coretan. */}
+                          {top ? (
+                            <circle cx="5.5" cy="5.5" r="3.7" fill={C.green} stroke={C.green} strokeWidth="1.3" />
+                          ) : (
+                            <path
+                              d={RING}
+                              stroke={C.muted}
+                              strokeWidth="1.3"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              fill={C.muted}
+                            />
+                          )}
                         </svg>
 
                         <div className="flex items-baseline justify-between gap-3 flex-wrap mb-1">

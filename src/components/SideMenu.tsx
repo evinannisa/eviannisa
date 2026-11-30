@@ -350,8 +350,8 @@ export function SideMenu() {
   return (
     <div
       ref={rootRef}
-      // Di desktop menu diganti navbar, lihat NavLinks di LayoutWrapper.
-      className="fixed right-0 top-2.25 z-50 flex sm:top-3.25 lg:hidden"
+      // Di tablet dan desktop menu diganti navbar, lihat NavLinks di LayoutWrapper.
+      className="fixed right-0 top-2.25 z-50 flex sm:hidden"
       style={
         place === null ? undefined : { left: place.x, top: place.y, right: "auto", bottom: "auto" }
       }

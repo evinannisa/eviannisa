@@ -137,11 +137,11 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
             </span>
           </a>
 
-          {/* Di desktop link navbar berada di paling kanan, berdampingan dengan theme switch. */}
-          <div className="flex items-center gap-4 md:gap-8 lg:gap-5 overflow-x-auto no-scrollbar">
+          {/* Di tablet dan desktop link navbar ada di paling kanan, di samping theme switch. */}
+          <div className="flex items-center gap-4 sm:gap-5 overflow-x-auto no-scrollbar">
             <NavLinks />
-            {/* Margin kanan memberi ruang untuk tombol SideMenu, yang disembunyikan di desktop. */}
-            <span className="hidden sm:flex sm:mr-40 lg:mr-0">
+            {/* Di HP theme switch ada di dalam SideMenu. */}
+            <span className="hidden sm:flex">
               <ThemeSwitch />
             </span>
           </div>

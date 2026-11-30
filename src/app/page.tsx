@@ -241,8 +241,8 @@ export default function Home() {
         </svg>
         <svg
           style={{ opacity: 0.3 }}
-          // Di tablet dipindah ke kanan atas, di desktop disembunyikan.
-          className="hero-doodle lg:hidden mb-35 bottom-0 right-160 md:max-lg:mb-0 md:max-lg:bottom-auto md:max-lg:right-10 md:max-lg:top-[16%]"
+          // Hanya tampil di HP.
+          className="hero-doodle sm:hidden mb-35 bottom-0 right-160"
           width="80"
           height="14"
           viewBox="0 0 80 14"
@@ -267,10 +267,12 @@ export default function Home() {
             tombol tema), yang juga memakai max-w-5xl dengan padding 16px. */}
         <div
           ref={contentRef}
-          className="max-w-5xl mx-auto w-full lg:px-4 grid-cols-1 grid lg:grid-cols-2 xl:grid-cols-[1fr_auto] items-center relative z-10"
+          className="max-w-5xl mx-auto w-full lg:px-4 grid-cols-1 grid min-[850px]:max-lg:grid-cols-[3fr_2fr] min-[850px]:max-lg:gap-10 lg:grid-cols-[1fr_auto] items-center relative z-10"
         >
+          {/* Mulai 850px profil dan rasi bintang bersebelahan: 60:40 di 850–1023px,
+              layout desktop mulai 1024px. */}
           {/* ── kiri ── */}
-          <div className="mb-14 lg:mb-0">
+          <div className="mb-14 min-[850px]:mb-0">
             <div className="flex items-center gap-4 mb-6">
               <div className="relative shrink-0" style={{ width: 72, height: 72 }}>
                 <svg
@@ -357,70 +359,71 @@ export default function Home() {
               This is my own space for the things I’ve been working on.
             </p>
 
-            {/* Status */}
-            <div
-              className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 bg-blue-600/[6%] border border-blue-600/5 rounded text-blue-500 [.light_&]:bg-teal/3 [.light_&]:border-teal/3 [.light_&]:text-[#a07a2c]"
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.805rem",
-              }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400 [.light_&]:bg-purple animate-pulse inline-block" />
-              Available for New Opportunities
-            </div>
-
-            {/* Media sosial, semua ikon sejajar dalam satu baris. */}
-            <div className="flex gap-1.5 flex-wrap items-center">
-              <svg
-                className="block shrink-0 -my-2"
-                style={{ opacity: 0.4 }}
-                width="48"
-                height="38"
-                viewBox="0 0 48 38"
-                fill="none"
-                aria-hidden="true"
+            {/* Status di atas media sosial. Di 640–849px keduanya sejajar dalam satu baris. */}
+            <div className="flex flex-col items-start gap-6 sm:max-[850px]:flex-row sm:max-[850px]:items-center sm:max-[850px]:justify-between">
+              {/* Ikon media sosial dalam satu baris. */}
+              <div className="flex gap-1.5 flex-wrap items-center">
+                <svg
+                  className="block shrink-0 -my-2"
+                  style={{ opacity: 0.4 }}
+                  width="48"
+                  height="38"
+                  viewBox="0 0 48 38"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4,19 Q19,5 36,17"
+                    stroke={C.fg}
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M31,11 L36,17 L29,19"
+                    stroke={C.fg}
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
+                {[
+                  {
+                    label: "Behance",
+                    href: "https://www.behance.net/evinurannisa",
+                    icon: <BehanceIcon />,
+                  },
+                  { label: "GitHub", href: "https://github.com/eviannisaa", icon: <GitHubIcon /> },
+                  {
+                    label: "LinkedIn",
+                    href: "https://www.linkedin.com/in/evinannisa",
+                    icon: <LinkedInIcon />,
+                  },
+                  {
+                    label: "Email",
+                    href: EMAIL_HREF,
+                    icon: <Mail size={16} strokeWidth={2} aria-hidden="true" />,
+                  },
+                ].map(socialLink)}
+              </div>
+              {/* Status selalu di urutan pertama. */}
+              <div
+                className="order-first inline-flex items-center gap-2 px-3 py-1.5 bg-blue-600/[6%] border border-blue-600/5 rounded text-blue-500 [.light_&]:bg-teal/3 [.light_&]:border-teal/3 [.light_&]:text-[#a07a2c]"
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.805rem",
+                }}
               >
-                <path
-                  d="M4,19 Q19,5 36,17"
-                  stroke={C.fg}
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <path
-                  d="M31,11 L36,17 L29,19"
-                  stroke={C.fg}
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-              </svg>
-              {[
-                {
-                  label: "Behance",
-                  href: "https://www.behance.net/evinurannisa",
-                  icon: <BehanceIcon />,
-                },
-                { label: "GitHub", href: "https://github.com/eviannisaa", icon: <GitHubIcon /> },
-                {
-                  label: "LinkedIn",
-                  href: "https://www.linkedin.com/in/evinannisa",
-                  icon: <LinkedInIcon />,
-                },
-                {
-                  label: "Email",
-                  href: EMAIL_HREF,
-                  icon: <Mail size={16} strokeWidth={2} aria-hidden="true" />,
-                },
-              ].map(socialLink)}
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400 [.light_&]:bg-purple animate-pulse inline-block" />
+                Available for New Opportunities
+              </div>
             </div>
           </div>
 
           {/* ── kanan ── */}
-          {/* Rasi bintang Orion berisi skill, menggantikan sketsa CodingArt. Di desktop rasi
-              dibuat absolute agar tidak ikut menentukan tinggi baris, jadi posisi kolom kiri
-              tidak berubah. Titik tengahnya disejajarkan dengan titik tengah kolom kiri. */}
+          {/* Rasi bintang Orion berisi skill. Mulai 1024px dibuat absolute agar tidak
+              memengaruhi tinggi baris, dan sejajar dengan tengah kolom kiri. */}
           <div className="hidden sm:flex justify-center lg:justify-end lg:relative lg:self-stretch">
             <div className="lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2">
               <SkillConstellation />
